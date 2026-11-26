@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Django
+db.sqlite3
+
+# Generated data (recreate with the scripts)
+data/*
+!data/bank_rates.csv
