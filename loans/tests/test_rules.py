@@ -19,3 +19,8 @@ def test_one_default_goes_to_review():
 
 def test_two_defaults_rejected():
     assert assess(applicant(past_defaults=2))["decision"] == "REJECT"
+
+def test_job_type_can_change_decision():
+    base = applicant(existing_emi=35_000)   # FOIR ~44%
+    assert assess(base)["decision"] == "APPROVE"                                # salaried: 15
+    assert assess({**base, "employment_type": "business"})["decision"] == "REVIEW"  # 15 + 10 = 25
